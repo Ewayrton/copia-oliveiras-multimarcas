@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+  --beige-color: #B7914B;
+  --gray-color: #96989B;
+  --green-color: #4BB758;
+}
+
+.load-login {
+  background: var(--beige-color);
+  animation: load-login 1.5s forwards;
+  transition: all 1.5s ease-in-out;
+}
+
+@keyframes load-login {
+  0% {
+    clip-path: polygon(0 50%, 0% 50%, 100% 50%, 0% 50%, 0 50%);
+  }
+  80% {
+    clip-path: polygon(0 0, 0 0, 100% 50%, 0 100%, 0, 100%);
+  }
+  100% {
+    clip-path: polygon(0 0, 60% 0%, 100% 50%, 60% 100%, 0 100%);
+  }
+}
+
+.green-color {
+  color: var(--green-color);
+}
+
+.green-bg-color {
+  background-color: var(--green-color);
+}
+
+.beige-color {
+  color: var(--beige-color);
+}
+
+.beige-bg-color {
+  background-color: var(--beige-color);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
